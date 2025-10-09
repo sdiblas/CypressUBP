@@ -4,6 +4,8 @@ class UserGenerator {
     return {
       name: faker.firstName(),
       email: faker.internet.email(),
+      username: faker.internet.username(),
+      password: faker.internet.password(),
     };
   }
 }

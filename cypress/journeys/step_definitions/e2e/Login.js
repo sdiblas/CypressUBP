@@ -8,7 +8,6 @@ const envi = Cypress.env('ENV');
 // Obtenemos la URL base de la aplicación según el entorno
 const url = Cypress.env(`${envi}`).url;
 
-
 Given("el usuario abre la web de Practicas", function () {
     // Visitamos la URL de la aplicación
     cy.visit(`${url}`)
