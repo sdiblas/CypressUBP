@@ -1,6 +1,6 @@
 # Cypress Automation Framework
 
-This repository contains automations for a software project
+This repository contains automations for a software project modified by Sergio Di Blasio
 
 
 ## 💻 Pre-requisites
@@ -24,6 +24,7 @@ Install project dependencies: npm i
 1. All API tests execution: npm run cypress:runner:api:tst
 2. All E2E tests execution: npm run cypress:runner:e2e:tst
 3. Open Cypress Testing interface: npm run cypress:open:tst
+
 
 
 
