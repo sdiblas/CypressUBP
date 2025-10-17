@@ -4,10 +4,21 @@
   "description": "Cypress Automation project with cucumber and API testing support.",
   "main": "index.js",
   "scripts": {
-    "cypress:open:dev": "cypress open --e2e --browser chrome -e ENV=DEV",
-    "cypress:open:tst": "cypress open --e2e --browser chrome -e ENV=TST",
-    "cypress:runner:api:tst": "cypress run --spec cypress/journeys/features/api/**/*.feature --browser chrome -e ENV=TST",
-    "cypress:runner:e2e:tst": "cypress run --spec cypress/journeys/features/e2e/**/*.feature --browser chrome -e ENV=TST"
+    "cypress:open:dev:chrome": "cypress open --e2e --browser chrome -e ENV=DEV",
+    "cypress:open:dev:edge": "cypress open --e2e --browser edge -e ENV=DEV", 
+    "cypress:open:dev:firefox": "cypress open --e2e --browser firefox -e ENV=DEV",
+
+    "cypress:runner:e2e:dev:chrome": "cypress run --spec cypress/journeys/features/e2e/**/Login.feature --browser chrome -e ENV=DEV",  
+    "cypress:runner:api:dev:chrome": "cypress run --spec cypress/journeys/features/api/**/*.feature --browser chrome -e ENV=DEV",  
+
+    "cypress:runner:e2e:dev:smoke": "cypress run --spec cypress/journeys/features/e2e/**/*.feature --browser chrome -e ENV=DEV,TAGS=@smoke",  
+
+    "cypress:open:tst:chrome": "cypress open --e2e --browser chrome -e ENV=TST",
+    "cypress:open:tst:edge": "cypress open --e2e --browser edge -e ENV=TST", 
+    "cypress:open:tst:firefox": "cypress open --e2e --browser firefox -e ENV=TST",
+
+    "cypress:runner:e2e:tst:chrome": "cypress run --spec cypress/journeys/features/e2e/**/*.feature --browser chrome -e ENV=TST",
+    "cypress:runner:api:tst:chrome": "cypress run --spec cypress/journeys/features/api/**/*.feature --browser chrome -e ENV=TST"
   },
   "keywords": [
     "Cypress",
@@ -32,10 +43,9 @@
     "esbuild": "latest",
     "eslint": "^9.22.0",
     "eslint-plugin-cypress": "^4.2.0",
-    "multiple-cucumber-html-reporter": "^3.6.0"
+    "npm-run-all": "^4.1.5"
   },
   "optionalDependencies": {
     "@esbuild/linux-x64": "0.24.0"
   }
-
 }

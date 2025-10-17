@@ -1,6 +1,5 @@
 Feature: Frontend - Login
 
-
   @Frontend @Example @TC-1 
   Scenario: Login con credenciales válidas
     Given el usuario abre la web de Practicas

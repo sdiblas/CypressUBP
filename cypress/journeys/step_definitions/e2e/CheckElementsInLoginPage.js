@@ -33,3 +33,39 @@ When("el botón para ingresar está habilitado", function () {
 Then("el botón para loguearse tiene el texto Submit", function () {
     loginPageElements.btnLoginText();
 });
+
+When("el menú principal está visible", () => {
+  cy.get('#menu-primary-items').should('be.visible');
+});
+
+When("el usuario observa los ítems del menú principal", () => {
+  cy.get('#menu-primary-items li').should('exist');
+});
+
+Then("el menú principal debe contener exactamente 5 elementos", () => {
+  cy.get('#menu-primary-items li').should('have.length', 5);
+});
+
+Then("cada elemento debe estar correctamente etiquetado", () => {
+  cy.get('#menu-primary-items li a').each(($el) => {
+    cy.wrap($el).invoke('text').should('not.be.empty');
+  });
+});
+
+When("el usuario hace clic en cada ítem del menú", () => {
+  cy.get('#menu-primary-items li a').should('have.length.at.least', 1);
+});
+
+Then("cada ítem del menú debe redirigir a la URL esperada", () => {
+  const urls = [
+    'https://practicetestautomation.com/',
+    'https://practicetestautomation.com/practice/',
+    'https://practicetestautomation.com/courses/',
+    'https://practicetestautomation.com/blog/',
+    'https://practicetestautomation.com/contact/'
+  ];
+
+  cy.get('#menu-primary-items li a').each(($el, index) => {
+    cy.wrap($el).should('have.attr', 'href', urls[index]);
+  });
+});
